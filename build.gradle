@@ -1,0 +1,52 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+group = 'dev.moontide'
+version = project.mod_version
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+    def metadata = [version: project.version, minecraft_version: project.minecraft_version,
+                    loader_version: project.loader_version, fabric_api_version: project.fabric_api_version]
+    inputs.properties(metadata)
+    filesMatching('fabric.mod.json') { expand(metadata) }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+// Separate headless integration-test mod: not shipped in MoonTide's jar.
+sourceSets {
+    gametest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+loom {
+    mods {
+        moontide { sourceSet sourceSets.main }
+        moontide_tests { sourceSet sourceSets.gametest }
+    }
+    runs {
+        tideTest {
+            server()
+            source sourceSets.gametest
+            vmArg '-Dfabric-api.gametest'
+            runDir 'build/tide-test'
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}

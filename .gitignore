@@ -1,0 +1,35 @@
+# Public source allowlist. Local worlds, logs, builds, IDE/assistant data,
+# credentials and unrelated files stay ignored by default.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/settings.gradle
+!/build.gradle
+!/gradle.properties
+!/gradlew
+!/gradlew.bat
+!/gradle/
+!/gradle/wrapper/
+!/gradle/wrapper/gradle-wrapper.jar
+!/gradle/wrapper/gradle-wrapper.properties
+
+!/src/
+!/src/main/
+!/src/main/java/
+!/src/main/java/**/
+!/src/main/java/**/*.java
+!/src/main/resources/
+!/src/main/resources/**/
+!/src/main/resources/fabric.mod.json
+!/src/main/resources/moontide.*.mixins.json
+!/src/main/resources/assets/moontide/**/*.json
+!/src/main/resources/data/minecraft/tags/fluid/*.json
+
+# Reproducible test code only. No test worlds, results or captures.
+!/src/gametest/
+!/src/gametest/java/
+!/src/gametest/java/**/
+!/src/gametest/java/**/*.java
+!/src/gametest/resources/
+!/src/gametest/resources/fabric.mod.json

@@ -1,0 +1,11 @@
+{
+  "block.moontide.tidal_water": "潮水",
+  "moontide.mode.auto": "自动",
+  "moontide.mode.high": "高潮",
+  "moontide.mode.low": "低潮",
+  "moontide.mode.fixed": "固定",
+  "moontide.status": "MoonTide | %s | 目标潮位：%s/%s",
+  "moontide.stats": "缓存区块：%s\n待处理区块：%s\n最近一刻建表：%s/%s\n预置改块：%s/%s\n可见区改块：%s/%s\n世界刻末调度耗时：%s 微秒",
+  "moontide.stats.wave": "\n本轮潮位：%s/16\n尚待同步：%s 个区块",
+  "moontide.stats.area": "\n上次调查最大连通水面：%s 格"
+}

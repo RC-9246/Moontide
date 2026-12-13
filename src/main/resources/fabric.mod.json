@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "moontide",
+  "version": "${version}",
+  "name": "MoonTide",
+  "description": "Dynamic tides across open water at sea level, with gradual shoreline flooding and crop washout.",
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.moontide.MoonTide"],
+    "client": ["dev.moontide.client.MoonTideClient"]
+  },
+  "mixins": ["moontide.server.mixins.json", { "config": "moontide.client.mixins.json", "environment": "client" }],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": ">=${fabric_api_version}"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "block.moontide.tidal_water": "Tidal Water",
+  "moontide.mode.auto": "Automatic",
+  "moontide.mode.high": "High tide",
+  "moontide.mode.low": "Low tide",
+  "moontide.mode.fixed": "Fixed",
+  "moontide.status": "MoonTide | %s | Target: %s/%s",
+  "moontide.stats": "Cached chunks: %s\nPending chunks: %s\nMasks built last tick: %s/%s\nInitial writes: %s/%s\nLive writes: %s/%s\nWorld-end scheduler: %s µs",
+  "moontide.stats.wave": "\nCurrent wave: %s/16\nChunks remaining: %s",
+  "moontide.stats.area": "\nLargest connected surface in last survey: %s blocks"
+}
